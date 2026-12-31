@@ -1,0 +1,12 @@
+.DS_Store
+android/build/
+android/dist/
+android/keystore/
+android/app/src/main/assets/web/
+ios/SwoopIQ.xcodeproj/
+ios/SwoopIQ/Info.plist
+ios/build/
+ios/dist/
+*.jks
+*.p12
+*.mobileprovision

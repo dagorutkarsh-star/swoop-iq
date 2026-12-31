@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SwoopIQ" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/swoop_bg</item>
+        <item name="android:colorBackground">@color/swoop_bg</item>
+        <item name="android:statusBarColor">@color/swoop_bg</item>
+        <item name="android:navigationBarColor">@color/swoop_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <color name="swoop_bg">#101513</color>
+    <color name="swoop_accent">#C8F36A</color>
+</resources>

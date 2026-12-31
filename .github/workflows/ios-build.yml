@@ -1,0 +1,76 @@
+name: Build iOS App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: XcodeGen + Build iOS (.ipa)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify bridge tests, JS syntax, and recovered assets
+        working-directory: ios
+        run: |
+          node tests/bridge.test.cjs
+          shasum -a 256 -c recovered-assets.sha256
+          for f in SwoopIQ/Web/*.js tests/*.cjs; do
+            node --check "$f"
+          done
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Generate SwoopIQ.xcodeproj
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator (compile check)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project SwoopIQ.xcodeproj \
+            -scheme SwoopIQ \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Build for iOS Device (arm64 Release, unsigned)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project SwoopIQ.xcodeproj \
+            -scheme SwoopIQ \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned .ipa
+        working-directory: ios
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/SwoopIQ.app dist/Payload/
+          (cd dist && zip -qr Swoop-IQ-v0.1.0-ios-unsigned.ipa Payload)
+          ls -lh dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
+
+      - name: Upload iOS .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Swoop-IQ-v0.1.0-ios-unsigned
+          path: ios/dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
+          if-no-files-found: error
