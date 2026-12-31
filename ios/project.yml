@@ -14,9 +14,9 @@ targets:
     sources:
       - path: SwoopIQ
         excludes: [Web, Info.plist]
-    resources:
       - path: SwoopIQ/Web
         type: folder
+        buildPhase: resources
     info:
       path: SwoopIQ/Info.plist
       properties:

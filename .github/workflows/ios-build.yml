@@ -25,6 +25,8 @@ jobs:
           done
 
       - name: Install XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
 
       - name: Show Xcode version
@@ -60,13 +62,29 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package unsigned .ipa
+      - name: Package and verify unsigned .ipa
         working-directory: ios
         run: |
+          APP="build/Build/Products/Release-iphoneos/SwoopIQ.app"
+          for required in \
+            "$APP/SwoopIQ" \
+            "$APP/Info.plist" \
+            "$APP/PrivacyInfo.xcprivacy" \
+            "$APP/Assets.car" \
+            "$APP/Web/index.html" \
+            "$APP/Web/ios-bridge.js" \
+            "$APP/Web/app.js" \
+            "$APP/Web/samples.js"; do
+            if [ ! -f "$required" ]; then
+              echo "ERROR: Missing required bundle file: $required" >&2
+              exit 1
+            fi
+          done
           mkdir -p dist/Payload
-          cp -R build/Build/Products/Release-iphoneos/SwoopIQ.app dist/Payload/
+          cp -R "$APP" dist/Payload/
           (cd dist && zip -qr Swoop-IQ-v0.1.0-ios-unsigned.ipa Payload)
           ls -lh dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
+          unzip -l dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
 
       - name: Upload iOS .ipa artifact
         uses: actions/upload-artifact@v4
