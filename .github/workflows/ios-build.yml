@@ -82,13 +82,13 @@ jobs:
           done
           mkdir -p dist/Payload
           cp -R "$APP" dist/Payload/
-          (cd dist && zip -qr Swoop-IQ-v0.1.0-ios-unsigned.ipa Payload)
-          ls -lh dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
-          unzip -l dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
+          (cd dist && zip -qr Swoop-IQ-v0.1.1-ios-unsigned.ipa Payload)
+          ls -lh dist/Swoop-IQ-v0.1.1-ios-unsigned.ipa
+          unzip -l dist/Swoop-IQ-v0.1.1-ios-unsigned.ipa
 
       - name: Upload iOS .ipa artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Swoop-IQ-v0.1.0-ios-unsigned
-          path: ios/dist/Swoop-IQ-v0.1.0-ios-unsigned.ipa
+          name: Swoop-IQ-v0.1.1-ios-unsigned
+          path: ios/dist/Swoop-IQ-v0.1.1-ios-unsigned.ipa
           if-no-files-found: error

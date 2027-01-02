@@ -19,7 +19,7 @@ KEYSTORE_DIR="$SCRIPT_DIR/keystore"
 KEYSTORE_FILE="${ANDROID_KEYSTORE_FILE:-$KEYSTORE_DIR/swoop-iq-release.jks}"
 KEY_ALIAS="${ANDROID_KEY_ALIAS:-swoopiq}"
 KEY_PASS="${ANDROID_KEY_PASS:-swoopiq-android-key}"
-OUT_APK="$DIST_DIR/Swoop-IQ-v0.1.0-android.apk"
+OUT_APK="$DIST_DIR/Swoop-IQ-v0.1.1-android.apk"
 
 mkdir -p "$ASSETS_WEB_DIR" "$BUILD_DIR/res_flat" "$BUILD_DIR/gen" "$BUILD_DIR/classes" "$BUILD_DIR/dex" "$DIST_DIR" "$KEYSTORE_DIR"
 
